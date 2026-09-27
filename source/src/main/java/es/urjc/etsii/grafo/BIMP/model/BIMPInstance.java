@@ -8,6 +8,7 @@ import java.util.*;
 import java.util.logging.Logger;
 import java.util.random.RandomGenerator;
 import java.util.stream.Stream;
+import org.apache.commons.math3.random.MersenneTwister;
 
 public class BIMPInstance extends Instance {
 
@@ -44,7 +45,9 @@ public class BIMPInstance extends Instance {
             this.isDirected = Boolean.parseBoolean(numbers[3]);
             this.trivalency = new double[nodes];
             double probability[] = {0.1, 0.01, 0.001}; //TV
-            RandomGenerator rand = RandomManager.getRandom();
+            // Seeded from the instance name: RandomManager cannot be used here, as instances are
+            // loaded before any RandomManager.reset(...) and its per-thread generator throws until then.
+            MersenneTwister rand = new MersenneTwister(getName().hashCode());
             for(int i=0; i<nodes;i++){
                 int rnd = rand.nextInt(3); //TV
                 this.trivalency[i] =  probability[rnd];
